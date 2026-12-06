@@ -1,0 +1,11 @@
+{
+ "version": "2026-12-06",
+ "schema": 2,
+ "files": [
+  {
+   "name": "countries.json",
+   "sha256": "7b2bdc003bf78b8cf55d864cc26c60ea1bb096bc5e3a85b58cb0691c8a43d5e9",
+   "size": 1389649
+  }
+ ]
+}
