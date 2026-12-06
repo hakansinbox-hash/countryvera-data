@@ -1,0 +1,26 @@
+{
+ "version": "2026-12-06",
+ "schema": 2,
+ "files": [
+  {
+   "name": "countries.json",
+   "sha256": "c23318d4039a5d6673f5847ce4867f6554d0e15624b340b084fffa1726c50535",
+   "size": 1543897
+  }
+ ],
+ "extras": [
+  {
+   "name": "extras/bluemarble.jpg",
+   "sha256": "3dff99e56d3326a70666fa36c04093b2461f6519ea0bec817f6b3696b6307220",
+   "size": 753147,
+   "source": "NASA Blue Marble Next Generation via NASA GIBS (public domain)"
+  }
+ ],
+ "borders10m": {
+  "path": "borders10m/{CC}.json",
+  "source": "Natural Earth 1:10m admin 0 (public domain)",
+  "count": 234
+ },
+ "languagePacks": [],
+ "holdDays": 7
+}

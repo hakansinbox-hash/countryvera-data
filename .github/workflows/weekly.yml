@@ -1,0 +1,23 @@
+name: Weekly data check
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/weekly.py
+      - name: Save changes
+        run: |
+          git config user.name "CountryVera data bot"
+          git config user.email "hkthings.app@gmail.com"
+          git add v3
+          git diff --cached --quiet || git commit -m "Weekly data check $(date -u +%F)"
+          git push
