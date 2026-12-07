@@ -13,11 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python tools/weekly.py
+      - run: CV_DIR=v3 python tools/weekly.py
+      - run: CV_DIR=v4 python tools/weekly.py
       - name: Save changes
         run: |
           git config user.name "CountryVera data bot"
           git config user.email "hkthings.app@gmail.com"
-          git add v3
+          git add v3 v4
           git diff --cached --quiet || git commit -m "Weekly data check $(date -u +%F)"
           git push

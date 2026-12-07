@@ -7,7 +7,9 @@ listed in v3/report.md for a person to check. Nothing personal is involved.
 """
 import datetime, hashlib, json, os, sys, time, urllib.request
 
-ROOT = os.path.join(os.path.dirname(__file__), '..', 'v3')
+# v3 serves build 3; v4 serves build 4 and later (run once per folder).
+ROOT = os.path.join(os.path.dirname(__file__), '..', os.environ.get('CV_DIR', 'v4'))
+SHARED = os.path.join(os.path.dirname(__file__), '..', 'v3')
 TODAY = datetime.date.today().isoformat()
 HOLD_DAYS = 7
 IND = {'pop': 'SP.POP.TOTL', 'popgrow': 'SP.POP.GROW', 'density': 'EN.POP.DNST', 'urban': 'SP.URB.TOTL.IN.ZS', 'lifeexp': 'SP.DYN.LE00.IN',
@@ -15,7 +17,7 @@ IND = {'pop': 'SP.POP.TOTL', 'popgrow': 'SP.POP.GROW', 'density': 'EN.POP.DNST',
        'literacy': 'SE.ADT.LITR.ZS', 'gdp': 'NY.GDP.MKTP.CD', 'gdppc': 'NY.GDP.PCAP.CD', 'gdppcppp': 'NY.GDP.PCAP.PP.CD',
        'gdpgrow': 'NY.GDP.MKTP.KD.ZG', 'inflation': 'FP.CPI.TOTL.ZG', 'unemp': 'SL.UEM.TOTL.ZS', 'gini': 'SI.POV.GINI',
        'exports': 'NE.EXP.GNFS.ZS', 'imports': 'NE.IMP.GNFS.ZS', 'fx': 'PA.NUS.FCRF', 'area': 'AG.SRF.TOTL.K2', 'land': 'AG.LND.TOTL.K2',
-       'forest': 'AG.LND.FRST.ZS', 'agri': 'AG.LND.AGRI.ZS'}
+       'forest': 'AG.LND.FRST.ZS', 'agri': 'AG.LND.AGRI.ZS', 'female': 'SP.POP.TOTL.FE.ZS'}
 CAREFUL = {'pop': 0.15, 'area': 0.05, 'land': 0.05}
 
 
@@ -36,10 +38,10 @@ def sha(path):
 
 def manifest(version):
     files = [{'name': 'countries.json', 'sha256': sha(f'{ROOT}/countries.json'), 'size': os.path.getsize(f'{ROOT}/countries.json')}]
-    extras = [{'name': 'extras/bluemarble.jpg', 'sha256': sha(f'{ROOT}/extras/bluemarble.jpg'), 'size': os.path.getsize(f'{ROOT}/extras/bluemarble.jpg'),
+    extras = [{'name': 'extras/bluemarble.jpg', 'sha256': sha(f'{SHARED}/extras/bluemarble.jpg'), 'size': os.path.getsize(f'{SHARED}/extras/bluemarble.jpg'),
                'source': 'NASA Blue Marble Next Generation via NASA GIBS (public domain)'}]
     m = {'version': version, 'schema': 2, 'files': files, 'extras': extras,
-         'borders10m': {'path': 'borders10m/{CC}.json', 'source': 'Natural Earth 1:10m admin 0 (public domain)', 'count': len(os.listdir(f'{ROOT}/borders10m'))},
+         'borders10m': {'path': 'borders10m/{CC}.json', 'source': 'Natural Earth 1:10m admin 0 (public domain)', 'count': len(os.listdir(f'{SHARED}/borders10m'))},
          'languagePacks': [], 'holdDays': HOLD_DAYS}
     json.dump(m, open(f'{ROOT}/manifest.json', 'w'), indent=1)
 
