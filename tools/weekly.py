@@ -86,7 +86,14 @@ def leaders_check(data, report):
             body = urllib.parse.urlencode({'query': q % ' '.join('wd:' + x for x in qids[i:i + 40]), 'format': 'json'}).encode()
             req = urllib.request.Request('https://query.wikidata.org/sparql', data=body,
                                          headers={'User-Agent': 'CountryVera data check by HKThings (hkthings.app@gmail.com)'})
-            rows += json.load(urllib.request.urlopen(req, timeout=90))['results']['bindings']
+            for k in range(3):
+                try:
+                    rows += json.load(urllib.request.urlopen(req, timeout=90))['results']['bindings']
+                    break
+                except Exception:
+                    if k == 2:
+                        raise
+                    time.sleep(10 * (k + 1))
             time.sleep(1)
     except Exception as e:
         report.append(f'Leaders: Wikidata not reachable this week ({e}).')
