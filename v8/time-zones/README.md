@@ -1,0 +1,7 @@
+# CountryVera time-zone boundaries, build 8
+
+This directory is the complete, machine-readable derivative time-zone database supplied with CountryVera 0.8.0. Use, copy and adapt it under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). It is separate from the app and its other datasets. No SIPRI data is included.
+
+Boundary data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), assembled by Evan Siroky and [timezone-boundary-builder contributors](https://github.com/evansiroky/timezone-boundary-builder), comprehensive land zones, [release 2026f](https://github.com/evansiroky/timezone-boundary-builder/releases/tag/2026f). CountryVera simplified boundaries, intersected them with the country map, rounded coordinates and added an interior label point. Country outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain); reference adjustments use the [State of Palestine administrative boundaries](https://data.humdata.org/dataset/cod-ab-pse), Palestinian Authority Ministry of Planning via OCHA/HDX (CC BY-IGO).
+
+Each country JSON object is keyed by IANA zone identifier. The value contains `c` (label longitude, latitude) and `p` (multipolygon). Each polygon is an array of rings, exterior first, then holes. Each ring is a flat array of alternating longitude and latitude in degrees. Boundaries are approximate and are not statements about sovereignty or legal time. Current offset rules are sourced separately from [IANA](https://www.iana.org/time-zones).
