@@ -20,6 +20,10 @@ Sources and licences are listed inside the app (Settings > Sources and licences)
 
 The 10 December 2026 country update includes named geographic points from [GeoNames](https://www.geonames.org/export/) (CC BY 4.0; selected records, rounded coordinates), annual regime observations from [V-Dem via Our World in Data](https://ourworldindata.org/grapher/political-regime), selected July office-holder observations from [WhoGov V4.0, Nyrup and Bramwell](https://doi.org/10.18710/OLPOZK) (CC BY 4.0), archived [World Factbook](https://github.com/factbook/factbook.json) entries and individually cited exceptions. Annual observations are not exact dates of office. Geographical points do not describe the extent of a feature. Public data updates do not include private SIPRI datasets.
 
+## v9/roads (CountryVera build 9, separate licence)
+
+The `v9/roads/` folder is the independent database of named major roads used by the app's Country > Transport > Roads list, derived from OpenStreetMap (planet file of 7 December 2026). It is licensed under the ODbL 1.0 (© OpenStreetMap contributors); see its README and LICENSE. That licence covers only that folder.
+
 ## cshapes/ (separate licence)
 
 The `cshapes/` folder holds simplified borders derived from CShapes 2.0 (ETH Zurich). It has its own licence, CC BY-NC-SA 4.0, and its own README. That licence covers only that folder, not the rest of this repository.
