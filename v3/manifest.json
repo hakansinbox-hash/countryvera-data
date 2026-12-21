@@ -1,11 +1,11 @@
 {
- "version": "2026-12-06",
+ "version": "2026-12-21",
  "schema": 2,
  "files": [
   {
    "name": "countries.json",
-   "sha256": "0b2cc0e692021ec749edc0cf743db3eb48a4c3cc20ba5350cd895de10562ad0b",
-   "size": 1543783
+   "sha256": "7adabde1347bd332499e0484592fa9b785b64e07e5be891681d075e959c5fb08",
+   "size": 1552104
   }
  ],
  "extras": [
@@ -19,7 +19,7 @@
  "borders10m": {
   "path": "borders10m/{CC}.json",
   "source": "Natural Earth 1:10m admin 0 (public domain)",
-  "count": 234
+  "count": 235
  },
  "languagePacks": [],
  "holdDays": 7
